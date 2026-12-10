@@ -2,8 +2,7 @@
 @using Eliterate.WebAssembly.Tools
 
 <PageTitle>Eliterate - Tools - Picker</PageTitle>
-
-<div class="active-pickers">
+<div class="picker-decks">
     @if (_lastPicker is not null && CurrentPick > 1)
     {
         <div class="picker-title">Last Picker:</div>
@@ -12,24 +11,38 @@
     {
         <div></div>
     }
-    <div class="picker-title">Current Picker:</div>
     <div class="picker-title">Next Picker:</div>
-
     @if (_lastPicker is not null && CurrentPick > 1)
     {
-        <div class="picker last" style="background-color:@_lastPicker?.Color">
-            <h2>@_lastPicker?.Name</h2>
+        <div class="deck discard-pile">
+            @foreach (var item in Enumerable.Range(1, Math.Min(CurrentPick, 7)))
+            {
+                <div class="picker" style="rotate:@(Random.Shared.Next(0, 5) - 3)deg;"></div>
+            }
+            <div class="picker" style="background-color:@_lastPicker?.Color">
+                <h2>@_lastPicker?.Name</h2>
+            </div>
         </div>
     }
     else
     {
         <div></div>
     }
+    <div class="deck">
+        @foreach (var item in Enumerable.Range(0, 4))
+        {
+            <div class="picker" style="rotate:@(Random.Shared.Next(0, 5) - 3)deg;"></div>
+        }
+        <div class="picker" style="background-color:@_nextPicker!.Color">
+            <h2>@_nextPicker!.Name</h2>
+        </div>
+    </div>
+</div>
+
+<div class="active-picker">
+    <div class="picker-title">Current Picker:</div>
     <div class="picker current" style="background-color:@_currentPicker!.Color">
         <h2>@_currentPicker!.Name</h2>
-    </div>
-    <div class="picker next" style="background-color:@_nextPicker!.Color">
-        <h2>@_nextPicker!.Name</h2>
     </div>
 </div>
 
@@ -65,15 +78,17 @@
             </ul>
         </div>
         <div class="card-footer">
-            <label>Reset number of pickers:</label><InputNumber @bind-Value="Pickers"></InputNumber><button @onclick="x => SetPickers(Pickers)">Set</button>
+            <label style="grid-column:span 2;">Reset number of pickers:</label>
+            <InputNumber @bind-Value="Pickers"></InputNumber>
+            <button @onclick="x => SetPickers(Pickers)">Set</button>
         </div>
     </FlashCard>
 </div>
 
 <div class="explanation">
     <Paper FillWidth="true">
-        <h3>What is this?</h3>
         <article>
+            <h3>What is this?</h3>
             <p>This tool is a "picking sequence" generator based on the <a href="https://en.wikipedia.org/wiki/Thue%E2%80%93Morse_sequence">Thue-Morse sequence</a>.</p>
             <p>It lets a group of people pick from a common pool as fairly as possible.</p>
             <p>Just set your number of pickers and name them if desired. Then the picker on the center card gets to choose their pick, after which you click "next".</p>
@@ -82,6 +97,8 @@
 </div>
 
 @code {
+    private int _maxPickers = 25;
+
     private List<Picker> _pickers = [];
     private List<int> _sequence = [];
     private string _errorMessage = "";
@@ -95,9 +112,9 @@
     public int Pickers { get; set; } = 2;
     [Parameter]
     [SupplyParameterFromQuery]
-    public int InitialPick { get; set; } = 1;
+    public int StartOnTurn { get; set; } = 1;
 
-    public int CurrentPick 
+    public int CurrentPick
     { 
         get => _currentPick; 
         set => _currentPick = Math.Clamp(value, 1, ushort.MaxValue); 
@@ -110,38 +127,8 @@
     protected override void OnParametersSet()
     {
         SetPickers(Pickers);
-        CurrentPick = InitialPick;
+        CurrentPick = StartOnTurn;
         _errorMessage = "";
-    }
-
-    public static Picker? GetPicker(IEnumerable<Picker> pickers, IEnumerable<int> currentSequence, int pick)
-    {
-        var pickerCount = pickers.Count();
-        if (pickerCount < 1 || pick < 1)
-            return null;
-
-        pick = Math.Clamp(pick, 1, ushort.MaxValue);
-        if (currentSequence.Count() < 1)
-            currentSequence = pickers.Select(p => p.Id);
-
-        // making sure I also get "next pick"
-        while (currentSequence.Count() < pick + 1)
-        {
-            currentSequence = [.. AddComplement(currentSequence)];
-        }
-        return pickers.ElementAt(currentSequence.ElementAt(pick - 1));
-    }
-
-    public static IEnumerable<int> AddComplement(IEnumerable<int> sequence)
-    {
-        List<int> complement = [];
-        var max = sequence.Max();
-        foreach (var item in sequence)
-        {
-            complement.Add(max - item);
-        }
-        // stitch together
-        return [.. sequence.Concat(complement)];
     }
 
     private void SetPickers(int number)
@@ -153,7 +140,12 @@
             _errorMessage = "Can't have fewer than 2 pickers.";
             return;
         }
-        number = Math.Clamp(number, 2, byte.MaxValue);
+        if (number > _maxPickers)
+        {
+            _errorMessage = $"Can't have more than {_maxPickers} pickers. Well, you could. This is an arbitrarily set limit by me. If you need more than that send me a message @ contact@eliterate.blog and I might update this.";
+            return;
+        }
+        number = Math.Clamp(number, 2, 100);
         if (_pickers.Count > number)
         {
             _pickers = [.. _pickers.Take(number)];
@@ -163,8 +155,59 @@
         {
             for (int i = _pickers.Count; i < number; i++)
             {
-                _pickers.Add(new() { Id = i, Name = $"Picker {i + 1}", Color = $"hsl({(360 / number) * i}, 100%, 80%);" });
+                _pickers.Add(new() { Id = i, Name = $"Picker {i + 1}", Color = $"#ddd;" });
             }
         }
+        // assign a color to each picker
+        var j = 0;
+        foreach (var picker in _pickers)
+        {
+            picker.Color = $"hsl({(360 / number) * j}, 100%, 80%);";
+            j++;
+        }
+    }
+
+    public static Picker? GetPicker(IEnumerable<Picker> pickers, IEnumerable<int> currentSequence, int turn)
+    {
+        var pickerCount = pickers.Count();
+        if (pickerCount < 1 || turn < 1)
+            return null;
+
+        turn = Math.Clamp(turn - 1, 0, ushort.MaxValue);
+        // if no pickers yet set initial [n] pickers where n is number of pickers
+        if (currentSequence.Count() < 1)
+        {
+            foreach (var picker in pickers)
+            {
+                currentSequence = currentSequence.Append(picker.Id);
+            }
+        }
+
+        // making sure I also get "next pick"
+        while (currentSequence.Count() < turn + 1)
+        {
+            var newSequenceItem = CalculatePickerIdOnTurn(currentSequence.Count(), pickerCount);
+            currentSequence = currentSequence.Append(newSequenceItem);
+        }
+        return pickers.FirstOrDefault(p => p.Id == currentSequence.ElementAt(turn));
+    }
+
+    public static int CalculatePickerIdOnTurn(int turn, int totalPickers)
+        => CalculateSumInBase(turn, totalPickers) % totalPickers;
+
+    private static int CalculateSumInBase(int number, int baseToCalculate)
+        => GetNumberInBaseAsCharString(number, baseToCalculate).Sum(c => c);
+
+    private static string GetNumberInBaseAsCharString(int number, int baseToCalculate)
+    {
+        if (number > char.MaxValue)
+            return "";
+        var res = "";
+        while (number > 0)
+        {
+            res += number % baseToCalculate;
+            number = (int)Math.Floor((double)number / baseToCalculate);
+        }
+        return res;
     }
 }
