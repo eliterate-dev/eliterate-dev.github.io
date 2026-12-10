@@ -96,11 +96,11 @@ Minor playing around with rotations so that I can write on the spine.
 
 #### Flashcards
 
-Flashcards were initially just a way to have multiple links to posts on one webpage.
+Flashcards were initially just a way to have multiple links to posts on one webpage. A navigation element for posts.
 
-Should it be a chapter page? It would make sense, but I already used that for the navigation.
+Should it have been a "chapter" page instead? It would make sense, but I already used that for the general navigation.
 
-Besides, a post selection should have more info than just the name of the post. Maybe a short description? Tags?
+Besides, a post selection should have more info than just the name of the post, which would not fit the "chapter" page style. Maybe a short description? Tags?
 
 No, a chapter selection would be too limited.
 
@@ -159,6 +159,13 @@ A simple call to the string function `"ChapterName".PadRight(20, '.')` allows to
 However, just having a consistent number of characters does not mean every line is of consistent length. In most fonts, letters like "i" or "l" do not take up as much space as an "m", for example.
 
 Thankfully, there are [monospace fonts](https://en.wikipedia.org/wiki/List_of_monospaced_typefaces), which, as their name suggests, exist exactly to fix this problem. They make sure every character used in the font has the same width. So I applied one of those to the nav links and now all my lines (which all have the same amount of characters thanks to `.PadRight(20, '.')`) are of equal width.
+
+Comparison of a "regular" font to a monospace one:
+
+- <span>the quick brown fox jumps over the lazy dog</span>
+- <span style="font-family:monospace;">the quick brown fox jumps over the lazy dog</span>
+
+As you see, monospace fonts usually take up more space, as every letter has to take up as much space as the biggest one, which is why they're not used by default. However, for usecases like mine they're perfect.
 
 #### Posts (Book "Pages")
 
@@ -232,9 +239,9 @@ It was a tad tedious to have to place the tags at the bottom of the post (you ca
 
 #### The Idea Board
 
-The spark for the ["plans"](/plans) page came partially from real world post boards in my area, and partially again from [Evelyn Woods](https://eev.ee/), who's whole home page is basically that concept. Though as before, the implementation is entirely my own.
+The spark for the ["plans"](/plans) page came partially from real world post boards in my area, and partially again from [Evelyn Woods](https://eev.ee/), who's whole home page is basically that concept. Though as usual, the implementation is entirely my own.
 
-Brick, cork and paper textures are, like all my textures, from [Transparent Textures](https://www.transparenttextures.com/), wheras the pins are just a repurposed form of the "emojis as stickers" concept - they're pin emojis.
+Brick, cork and paper textures are, like all my textures, from [Transparent Textures](https://www.transparenttextures.com/) (who I found through Evelyn), wheras the pins are just a repurposed form of the "emojis as stickers" concept - they're pin emojis.
 
 ### Any questions? Anything unclear?
 
@@ -250,7 +257,7 @@ Can't promise I'll reply right away, but I'll get to it eventually.
 
 Let's make the web weird again.
 
-<div style="color:var(--color-background);cursor:default;">
+<div style="color:var(--color-background);cursor:default;" aria-hidden="true">
 
 ### WIP
 
