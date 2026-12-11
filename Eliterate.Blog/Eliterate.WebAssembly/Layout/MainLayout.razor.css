@@ -5,6 +5,7 @@ main {
     top: var(--sidebar-height);
     right: 0;
     width: 100%;
+    min-width: var(--min-width);
     height: calc(100% - var(--sidebar-height) - 1px);
     overflow-x: hidden;
     overflow-y: auto;

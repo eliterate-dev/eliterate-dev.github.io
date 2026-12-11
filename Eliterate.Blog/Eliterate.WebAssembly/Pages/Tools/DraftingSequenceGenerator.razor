@@ -3,7 +3,7 @@
 
 <PageTitle>Eliterate - Tools - Picker</PageTitle>
 <div class="picker-decks">
-    @if (_lastPicker is not null && CurrentPick > 1)
+    @if (_lastPicker is not null && CurrentTurn > 1)
     {
         <div class="picker-title">Last Picker:</div>
     }
@@ -12,13 +12,13 @@
         <div></div>
     }
     <div class="picker-title">Next Picker:</div>
-    @if (_lastPicker is not null && CurrentPick > 1)
+    @if (_lastPicker is not null && CurrentTurn > 1)
     {
         <div class="deck discard-pile">
-            @foreach (var item in Enumerable.Range(1, Math.Min(CurrentPick, 7)))
+            @foreach (var item in Enumerable.Range(1, Math.Min(CurrentTurn, 4)))
             {
                 <div class="picker" style="rotate:@(Random.Shared.Next(0, 5) - 3)deg;"></div>
-            }
+            } 
             <div class="picker" style="background-color:@_lastPicker?.Color">
                 <h2>@_lastPicker?.Name</h2>
             </div>
@@ -48,20 +48,30 @@
 
 <div class="controls">
     <div class="picker-controls">
-        <button @onclick="x => CurrentPick--">Previous</button>
+        <button @onclick="x => CurrentTurn--">Previous</button>
         <div>
             <label>Current Pick Number:</label><br />
-            <InputNumber @bind-Value="CurrentPick"></InputNumber>
+            <InputNumber @bind-Value="CurrentTurn"></InputNumber>
         </div>
-        <button @onclick="x => CurrentPick++">Next</button>
+        <button @onclick="x => CurrentTurn++">Next</button>
     </div>
 </div>
 
+@if (!string.IsNullOrWhiteSpace(_errorMessage))
+{
+    <div class="error-message">
+        <FlashCard>
+            <div class="card-header">
+                <h3>Error</h3>
+            </div>
+            <div class="card-body">
+                <div style="text-align:center;color:red;">@_errorMessage</div>
+            </div>
+        </FlashCard>
+    </div>
+}
+
 <div class="settings">
-    @if (!string.IsNullOrWhiteSpace(_errorMessage))
-    {
-        <div style="text-align:center;color:red;">@_errorMessage</div>
-    }
     <FlashCard>
         <div class="card-header">
             <h3>Pickers</h3>
@@ -92,20 +102,31 @@
             <p>This tool is a "picking sequence" generator based on the <a href="https://en.wikipedia.org/wiki/Thue%E2%80%93Morse_sequence">Thue-Morse sequence</a>.</p>
             <p>It lets a group of people pick from a common pool as fairly as possible.</p>
             <p>Just set your number of pickers and name them if desired. Then the picker on the center card gets to choose their pick, after which you click "next".</p>
+            <p>Fair warning though: It gets slow on higher turns, especially when you have a lot of pickers.</p>
         </article>
     </Paper>
 </div>
 
 @code {
-    private int _maxPickers = 25;
+    private const int _maxPickers = 20;
+    private int _maxTurns => Math.Max(_pickers.Count(), 2) switch
+    {
+        < 4 => _pickers.Count() * 1000,
+        < 6 => _pickers.Count() * 400,
+        < 8 => _pickers.Count() * 300,
+        < 12 => _pickers.Count() * 200,
+        < 14 => _pickers.Count() * 150,
+        < 17 => _pickers.Count() * 125,
+        _ => _pickers.Count() * 100
+    };
 
     private List<Picker> _pickers = [];
     private List<int> _sequence = [];
     private string _errorMessage = "";
-    private Picker? _lastPicker => GetPicker(_pickers, _sequence, CurrentPick - 1);
-    private Picker? _currentPicker => GetPicker(_pickers, _sequence, CurrentPick);
-    private Picker? _nextPicker => GetPicker(_pickers, _sequence, CurrentPick + 1);
-    private int _currentPick = 1;
+    private Picker? _lastPicker => GetPicker(_pickers, _sequence, CurrentTurn - 1);
+    private Picker? _currentPicker => GetPicker(_pickers, _sequence, CurrentTurn);
+    private Picker? _nextPicker => GetPicker(_pickers, _sequence, CurrentTurn + 1);
+    private int _currentTurn = 1;
 
     [Parameter]
     [SupplyParameterFromQuery]
@@ -114,10 +135,10 @@
     [SupplyParameterFromQuery]
     public int StartOnTurn { get; set; } = 1;
 
-    public int CurrentPick
+    public int CurrentTurn
     { 
-        get => _currentPick; 
-        set => _currentPick = Math.Clamp(value, 1, ushort.MaxValue); 
+        get => _currentTurn; 
+        set => _currentTurn = Math.Clamp(value, 1, _maxTurns); 
     }
 
     protected override void OnInitialized()
@@ -127,25 +148,25 @@
     protected override void OnParametersSet()
     {
         SetPickers(Pickers);
-        CurrentPick = StartOnTurn;
+        CurrentTurn = StartOnTurn;
         _errorMessage = "";
     }
 
     private void SetPickers(int number)
     {
         _errorMessage = "";
-        CurrentPick = 1;
+        _currentTurn = 1;
         if (number < 2)
         {
             _errorMessage = "Can't have fewer than 2 pickers.";
             return;
         }
-        if (number > _maxPickers)
+        if (number >= _maxPickers)
         {
             _errorMessage = $"Can't have more than {_maxPickers} pickers. Well, you could. This is an arbitrarily set limit by me. If you need more than that send me a message @ contact@eliterate.blog and I might update this.";
             return;
         }
-        number = Math.Clamp(number, 2, 100);
+        number = Math.Clamp(number, 2, _maxPickers);
         if (_pickers.Count > number)
         {
             _pickers = [.. _pickers.Take(number)];
@@ -167,13 +188,26 @@
         }
     }
 
-    public static Picker? GetPicker(IEnumerable<Picker> pickers, IEnumerable<int> currentSequence, int turn)
+    public Picker? GetPicker(IEnumerable<Picker> pickers, IEnumerable<int> currentSequence, int turn)
     {
         var pickerCount = pickers.Count();
         if (pickerCount < 1 || turn < 1)
             return null;
 
-        turn = Math.Clamp(turn - 1, 0, ushort.MaxValue);
+        turn = Math.Clamp(turn - 1, 0, _maxTurns);
+
+        if (turn >= _maxTurns - 1)
+        {
+            _errorMessage = $"You have reached the max number of turns ({_maxTurns}) for this many pickers. While it is possible to have more, it will slow down this program dramatically, so I chose to limit it like this.";
+        }
+        else
+        {
+            _errorMessage = "";
+        }
+
+        if (currentSequence.Count() > turn)
+            return pickers.FirstOrDefault(p => p.Id == currentSequence.ElementAt(turn));
+
         // if no pickers yet set initial [n] pickers where n is number of pickers
         if (currentSequence.Count() < 1)
         {
