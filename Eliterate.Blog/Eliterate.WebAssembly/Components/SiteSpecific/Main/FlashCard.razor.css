@@ -43,6 +43,9 @@
 	position: absolute;
 	bottom: 0;
 }
+	::deep .card-footer label {
+		padding: 0 0.5rem;
+	}
 
 ::deep .card-tags {
 	width: max-content;

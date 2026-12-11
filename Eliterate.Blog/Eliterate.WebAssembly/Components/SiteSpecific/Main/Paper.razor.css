@@ -21,7 +21,6 @@
 
 .paper-content {
 	height: calc(100% - var(--tearoff-height));
-	width: 100%;
 	background-color: var(--color-background);
 	background-image: var(--texture-paper);
 	background-size: 276px;
