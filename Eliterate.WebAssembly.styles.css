@@ -338,6 +338,9 @@ a.card-tag:hover[b-ez7k6alu6d], a.card-tag:focus-visible[b-ez7k6alu6d] {
 	position: absolute;
 	bottom: 0;
 }
+	[b-zg0ew3529a] .card-footer label {
+		padding: 0 0.5rem;
+	}
 
 [b-zg0ew3529a] .card-tags {
 	width: max-content;
@@ -384,7 +387,6 @@ a.card-tag:hover[b-ez7k6alu6d], a.card-tag:focus-visible[b-ez7k6alu6d] {
 
 .paper-content[b-hram2zt83s] {
 	height: calc(100% - var(--tearoff-height));
-	width: 100%;
 	background-color: var(--color-background);
 	background-image: var(--texture-paper);
 	background-size: 276px;
@@ -1399,6 +1401,7 @@ main[b-cafgmfpazb] {
     top: var(--sidebar-height);
     right: 0;
     width: 100%;
+    min-width: var(--min-width);
     height: calc(100% - var(--sidebar-height) - 1px);
     overflow-x: hidden;
     overflow-y: auto;
@@ -1906,6 +1909,11 @@ p[b-heubgljzp1] {
 		border-radius: 0.5rem;
 	}
 
+.error-message[b-dcuydmsp1r] {
+	width: var(--min-width);
+	margin: 1rem auto;
+}
+
 .settings[b-dcuydmsp1r] {
 	width: max-content;
 	margin: 1rem auto;
@@ -1923,13 +1931,12 @@ p[b-heubgljzp1] {
 	display: grid;
 	grid-template-columns: auto min-content;
 }
-
 	.card-footer[b-dcuydmsp1r] >  input {
-		margin: 0.375rem 0.25rem;
+		margin: 0.125rem 0.25rem 0.375rem 0.25rem;
 	}
 	.card-footer > button[b-dcuydmsp1r] {
 		width: 50px;
-		margin: 0.25rem 0.25rem;
+		margin: 0 0.25rem 0.25rem 0;
 	}
 
 ul[b-dcuydmsp1r] {
@@ -1944,6 +1951,8 @@ ul[b-dcuydmsp1r] {
 	min-width: var(--min-width);
 	max-width: 500px;
 	margin: 0 auto;
+	height: 17rem;
+	overflow-y: hidden;
 }
 p[b-dcuydmsp1r] {
 	margin-bottom: 0.5rem;

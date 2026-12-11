@@ -1,5 +1,5 @@
 self.assetsManifest = {
-  "version": "7nTAkGsb",
+  "version": "20FMCwUM",
   "assets": [
     {
       "hash": "sha256-Tp5DMyNGSdN59rh4JSxgN4hxdNdoUukTyibnS+ajzT0=",
@@ -10,7 +10,7 @@ self.assetsManifest = {
       "url": "CNAME"
     },
     {
-      "hash": "sha256-nsFn9feXDp540EJWYdt7TulU4W4yZmq4hCzGExdEvjU=",
+      "hash": "sha256-9lTYJ0is6ZAxOHtr2NElfwmVksmOXwK8EU4Pe9T3+KQ=",
       "url": "Eliterate.WebAssembly.styles.css"
     },
     {
@@ -42,8 +42,8 @@ self.assetsManifest = {
       "url": "_framework/Codespirals.VideoGames.MineSweeper.xf7qbegxc2.wasm"
     },
     {
-      "hash": "sha256-OovO8gS9O773jlctZWCXw/yrTiG4nKrYVKlfILDer8A=",
-      "url": "_framework/Eliterate.WebAssembly.qvl80p1p6a.wasm"
+      "hash": "sha256-6W4qhd6p2Xt3pZfMw3p1yh9EJ0RsuyhJlppDFcDzkDs=",
+      "url": "_framework/Eliterate.WebAssembly.x2kt8zjv4a.wasm"
     },
     {
       "hash": "sha256-Dh57L9nxu+ri9x4unzWqtqArq1FNLNpXHLdawKAE0i4=",
@@ -278,6 +278,10 @@ self.assetsManifest = {
       "url": "_framework/blazor.webassembly.w3qd1tpl0e.js"
     },
     {
+      "hash": "sha256-pQq4pSFlmk4W2zY9VMvSK29nZrDc4mSxwvGgfo3lfVk=",
+      "url": "_framework/dotnet.l0tnsrfl5q.js"
+    },
+    {
       "hash": "sha256-X9HNNO0PWod7guUohAjrSJMj6QxYLCm+SljNYaT8Nho=",
       "url": "_framework/dotnet.native.3bptkeu1pi.wasm"
     },
@@ -288,10 +292,6 @@ self.assetsManifest = {
     {
       "hash": "sha256-6SBqDbLLy460Bxd7wMZoiO97hZfLTuF+HRhWT3elS7U=",
       "url": "_framework/dotnet.runtime.v2rwe8u38b.js"
-    },
-    {
-      "hash": "sha256-Cz60IntbanzY/QC1AiB9RRoqptY/7A+J2WHnLRqh37Q=",
-      "url": "_framework/dotnet.tan8awp1ej.js"
     },
     {
       "hash": "sha256-SZLtQnRc0JkwqHab0VUVP7T3uBPSeYzxzDnpxPpUnHk=",
@@ -306,7 +306,7 @@ self.assetsManifest = {
       "url": "_framework/icudt_no_CJK.lfu7j35m59.dat"
     },
     {
-      "hash": "sha256-5m7sv0TmMZUXkRr4jR5T59lb+vyTLvINSU2ruAIJB28=",
+      "hash": "sha256-RO92H6qVfUEa6p6fOemD19ofvwb7Wnb/0g+v8iMcS+0=",
       "url": "css/app.css"
     },
     {
@@ -510,7 +510,7 @@ self.assetsManifest = {
       "url": "images/textures/wood.png"
     },
     {
-      "hash": "sha256-GZ5u6pUQ6+ST2Ondgve7uWaa/YbliO2ZmUL5Zwlxy7Q=",
+      "hash": "sha256-XnSytkQ2n3DSoqyuPvFj1sDwWQ2rmPhfLJxH6UNm4XA=",
       "url": "index.html"
     },
     {
