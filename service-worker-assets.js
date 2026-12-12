@@ -1,5 +1,5 @@
 self.assetsManifest = {
-  "version": "20FMCwUM",
+  "version": "aTafQBzo",
   "assets": [
     {
       "hash": "sha256-Tp5DMyNGSdN59rh4JSxgN4hxdNdoUukTyibnS+ajzT0=",
@@ -10,7 +10,7 @@ self.assetsManifest = {
       "url": "CNAME"
     },
     {
-      "hash": "sha256-9lTYJ0is6ZAxOHtr2NElfwmVksmOXwK8EU4Pe9T3+KQ=",
+      "hash": "sha256-cQXheKILGMiue4G7e2gFrY2Tr+/mNn9hqigpxSoFixc=",
       "url": "Eliterate.WebAssembly.styles.css"
     },
     {
@@ -42,8 +42,8 @@ self.assetsManifest = {
       "url": "_framework/Codespirals.VideoGames.MineSweeper.xf7qbegxc2.wasm"
     },
     {
-      "hash": "sha256-6W4qhd6p2Xt3pZfMw3p1yh9EJ0RsuyhJlppDFcDzkDs=",
-      "url": "_framework/Eliterate.WebAssembly.x2kt8zjv4a.wasm"
+      "hash": "sha256-ko+idzjpFNItSK8kEmfqdnnbh1mDR7tHJB73SgzoTHo=",
+      "url": "_framework/Eliterate.WebAssembly.6zyiy7bmwx.wasm"
     },
     {
       "hash": "sha256-Dh57L9nxu+ri9x4unzWqtqArq1FNLNpXHLdawKAE0i4=",
@@ -278,8 +278,8 @@ self.assetsManifest = {
       "url": "_framework/blazor.webassembly.w3qd1tpl0e.js"
     },
     {
-      "hash": "sha256-pQq4pSFlmk4W2zY9VMvSK29nZrDc4mSxwvGgfo3lfVk=",
-      "url": "_framework/dotnet.l0tnsrfl5q.js"
+      "hash": "sha256-pmSk0rGmLcn3x+21GHx/+d0TLGlYIq1HpbDmiYlkyuA=",
+      "url": "_framework/dotnet.asixmqo3nk.js"
     },
     {
       "hash": "sha256-X9HNNO0PWod7guUohAjrSJMj6QxYLCm+SljNYaT8Nho=",
@@ -384,6 +384,10 @@ self.assetsManifest = {
     {
       "hash": "sha256-x3VY3fFK5JrqHYKbLj9w+icBouYh+KGgQLIR3EcOXIM=",
       "url": "images/photos/BOTAR.jpg"
+    },
+    {
+      "hash": "sha256-+Z7Vu0HrEYBstjeDXdDT3MJFbN/5uQZrO1TZI9jgcEg=",
+      "url": "images/photos/Cat_2_biting.jpg"
     },
     {
       "hash": "sha256-37OyzhnUPuGy5+wWs4aE585zHWKQivzKISlkVUpaj3M=",
@@ -510,7 +514,7 @@ self.assetsManifest = {
       "url": "images/textures/wood.png"
     },
     {
-      "hash": "sha256-XnSytkQ2n3DSoqyuPvFj1sDwWQ2rmPhfLJxH6UNm4XA=",
+      "hash": "sha256-fII1vJUAWTpEOHD/Y5fqnOcGxrCGIDloXYre6mzdQEw=",
       "url": "index.html"
     },
     {
@@ -542,7 +546,7 @@ self.assetsManifest = {
       "url": "posts/about/Design.md"
     },
     {
-      "hash": "sha256-bo1g0w5xWJZpMfws2O8YpXLxT8eFOSKzrPAN/JGtU+4=",
+      "hash": "sha256-SP5KkrzLVK2h9XVqLo8FetrFS7UTvXMImW8PAVoDKJ0=",
       "url": "posts/about/Me.md"
     },
     {

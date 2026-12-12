@@ -75,9 +75,11 @@ I adore all the cats I've ever had, but I have to say, my current one (the one i
 
 He's a little goblin and his hobby is sneaking up on my dog while she's trying to pee, jumping up on her and scaring the piss out of her. 
 
-<div class="image polaroid" style="rotate:3deg;" role="note"><img src="../images/photos/Cat_on_tower.jpg" loading="lazy" alt="A picture of my cat. He's very adorable." />Not me</div>
+<div class="image polaroid" style="rotate:3deg;" role="note"><img src="../images/photos/Cat_2_biting.jpg" loading="lazy" alt="A picture of my other cat. Also biting my foot." />He learns so much from his brother...</div>
 
 It's bloody hilarious every time. She hates it.
+
+Recently we also adoped one of his younger brothers, who is just as adorable!
 
 ##### Music
 
@@ -115,7 +117,7 @@ Saying "learning is a hobby of mine" sounds weird, but it's true. I'm always cur
 
 My YouTube watchtime is about an 40/60 split between entertainment and educational content - heavily favouring channels that do both.
 
-I love learning about technologies new and old, from people like <a href="https://www.youtube.com/@TechnologyConnections">Alec Watson</a>, math from people like <a href="https://www.youtube.com/@3blue1brown">Grant Sanderson</a> or <a href="https://www.youtube.com/@standupmaths">Matt Parker</a>, chemistry from <a href="https://www.youtube.com/@NileRed">Nigel Braun</a> or <a href="https://www.youtube.com/@ExplosionsAndFire">Tom de Prinse</a> or what not to do to electronics from <a href="https://www.youtube.com/@ElectroBOOM">Mehdi Sadaghdar</a> and <a href="https://www.youtube.com/@styropyro">Drake Anthony</a>. A lot of those people also come to Open Sauce!
+I love learning about technologies new and old, from people like <a href="https://www.youtube.com/@TechnologyConnections">Alec Watson</a>, math from people like <a href="https://www.youtube.com/@standupmaths">Matt Parker</a>, chemistry from <a href="https://www.youtube.com/@NileRed">Nigel Braun</a> or <a href="https://www.youtube.com/@ExplosionsAndFire">Tom de Prinse</a> or what not to do to electronics from <a href="https://www.youtube.com/@ElectroBOOM">Mehdi Sadaghdar</a> and <a href="https://www.youtube.com/@styropyro">Drake Anthony</a>. A lot of those people also come to Open Sauce!
 
 Of course I also read my fair share. When I don't have the focus to concentrate on my eReader, I usually listen to an audio book on train rides or while chilling at home.
 

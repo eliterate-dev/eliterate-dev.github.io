@@ -541,6 +541,8 @@ a.card-tag:hover[b-ez7k6alu6d], a.card-tag:focus-visible[b-ez7k6alu6d] {
 		width: 100%;
 		display: block;
 		border: 1px solid var(--color-shadow);
+		pointer-events: none;
+		user-select: none;
 	}
 
 	.book-page-text[b-zc1l11vni6]  table {
@@ -1727,6 +1729,8 @@ img[b-s7o7uf68lo] {
 	width: calc(100% - 2px);
 	display: block;
 	border: 1px solid var(--color-shadow);
+	pointer-events: none;
+	user-select: none;
 }
 
 .paper[b-s7o7uf68lo] {
