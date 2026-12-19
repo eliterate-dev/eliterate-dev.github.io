@@ -46,7 +46,6 @@
 	border-radius: 0 0 0.5rem 0;
 	background-color: var(--color-background);
 	background-image: url(../images/textures/notebook-dark.png);
-	text-align: left;
 	overflow-y: auto;
 }
 
@@ -144,7 +143,7 @@
 	}
 
 	.book-page-text ::deep aside:before {
-		content: "Note:";
+		content: "Note: ";
 	}
 
 	.book-page-text ::deep td, .book-page-text ::deep th {

@@ -45,7 +45,9 @@ Now that would be a confusing amount of *empty* in your barcode, wouldn't it?
 
 <img class="paper image" style="rotate:1deg;max-width:250px;" loading="lazy" alt="An image of the table of encodings." src="../images/posts/qrcodes/barcode_encoding.png" credit="Wikipedia" />
 
-Like the image shows, each number was assigned a 7 bit sequence and its inverse (e.g. 0011001 & 1100110 for number "1").
+Instead of simply using the "correct" binary representation of each number, it replaces it with a predefined, more equally spaced out 7 bit representation.
+
+Each number was assigned a 7 bit sequence and its inverse (e.g. 0011001 & 1100110 for number "1").
 
 A barcode is then constructed from these 7 bit segments + so called "guard patterns" on either side and the middle - these are the usually slightly longer bars you see in most barcodes.
 
@@ -75,7 +77,7 @@ That was enough for us for a long time.
 
 Well, for someone it wasn't enough.
 
-In 1994 <a href="https://en.wikipedia.org/wiki/Masahiro_Hara" target="_blank">some Japanese dude</a> thought that just digits is boring.
+In 1994 <a href="https://en.wikipedia.org/wiki/Masahiro_Hara" target="_blank">some Japanese dude</a> thought that just stripes is boring.
 
 The folklore is, that as he was thinking about the problem of how to encode more information in a space saving way, he came across and was inspired by a Go board.
 
@@ -200,7 +202,7 @@ Because we now have 2 dimensions, we can do some fun little math on it to correc
 
 The actual math is fascinating, but a bit outside the scope of this post (and, to be honest, outside my teaching skill) if you want to learn the details, read up on [Reed-Solomon error correction](https://en.wikipedia.org/wiki/Reed%E2%80%93Solomon_error_correction). 
 
-<img class="paper image" style="rotate:1deg" loading="lazy" alt="A nonogram number puzzle and its solution." src="../images/misc/nonogram.png" />
+<img class="paper image" style="rotate:1deg" loading="lazy" alt="A nonogram number puzzle and its solution." src="../images/posts/qrcodes/nonogram.png" />
 
 If I were to abstract it to the point that a proper mathematician would probably like to strangle me, I like to imagine it a bit like a [Nonogram](https://en.wikipedia.org/wiki/Nonogram):
 
@@ -208,7 +210,7 @@ Although the numbers in the margins are technically not part of the image - they
 
 Error correction works with much a similar concept.
 
-We add a bit of redundant data 
+We add a bit of redundant data from which we can mathematically recreate
 
 ### Further learning
 
