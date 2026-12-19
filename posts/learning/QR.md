@@ -41,11 +41,13 @@ Imagine: if we wanted to represent, let's say 17 in a 12 digit number where we u
 
 Now that would be a confusing amount of *empty* in your barcode, wouldn't it?
 
-**The most common standard** for barcodes, UPC (Universal Product Code), instead does the following:
+**The most common standard** (though there are many) for barcodes is UPC (Universal Product Code). It does the following:
 
-<img class="paper image" style="rotate:1deg" loading="lazy" alt="An image of the table of encodings." src="../images/misc/barcode_encoding.png" credit="Wikipedia" />
+<img class="paper image" style="rotate:1deg;max-width:250px;" loading="lazy" alt="An image of the table of encodings." src="../images/posts/qrcodes/barcode_encoding.png" credit="Wikipedia" />
 
-Like the image shows, each number was assigned a 7 bit sequence and its inverse (e.g. 0011001 & 1100110 for number "1").
+Instead of simply using the "correct" binary representation of each number, it replaces it with a predefined, more equally spaced out 7 bit representation.
+
+Each number was assigned a 7 bit sequence and its inverse (e.g. 0011001 & 1100110 for number "1").
 
 A barcode is then constructed from these 7 bit segments + so called "guard patterns" on either side and the middle - these are the usually slightly longer bars you see in most barcodes.
 
@@ -65,19 +67,21 @@ For a total of 95 bars - that's all a barcode really is. 95 thin black or white 
 
 To our human eyes, it's of course difficult to distinguish where one black or white bar ends and another begins, but for a scanner that's no problem.
 
-As this most common type of barcode can encode 12 digits, it's obviously enough to assign a unique number to a lot of products (1 trillion products, to be exact).
+As this most common type of barcode technically can encode 12 digits, however the last digit is usually used as a checksum, so in reality it's 11 digits. That's enough to assign a unique number to a lot of products (100 billion products, to be exact).
 
 That was enough for us for a long time.
 
 #### Stepping up the dimensions
 
-<img class="paper image" style="rotate:-1deg" loading="lazy" alt="An image of a Go board." src="../images/misc/go_board.jpg" />
+<img class="paper image" style="rotate:-1deg;max-width:200px;" loading="lazy" alt="An image of a Go board." src="../images/posts/qrcodes/go_board.jpg" />
 
-Well, <a href="https://en.wikipedia.org/wiki/Masahiro_Hara" target="_blank">some Japanese dude</a> thought that just digits is boring.
+Well, for someone it wasn't enough.
+
+In 1994 <a href="https://en.wikipedia.org/wiki/Masahiro_Hara" target="_blank">some Japanese dude</a> thought that just stripes is boring.
 
 The folklore is, that as he was thinking about the problem of how to encode more information in a space saving way, he came across and was inspired by a Go board.
 
-Such tales are usually apocryphal (like the apple falling on Newton's head (yes, I'm sorry if you found out this way, but that never happened)), but as I don't see the claims overly aggrandized as they usually are, and Go is certainly popular in Japan, this one seems plausible to me.
+Such tales are usually apocryphal (like the apple falling on Newton's head), but I couldn't confirm either way even with some hours of digging. As I don't see the claims overly aggrandized as they usually are, and Go is certainly popular in Japan, this one seems plausible to me.
 
 Well, whether it's true or not, the new QR code standard resulting from his invention is certainly a big improvement over barcodes.
 
@@ -130,17 +134,13 @@ The length of a side of a QR code square is simply 4 * "Version Number" + 17.
     </tr>
 </table>
 
-<img class="paper image" style="rotate:1deg;width:120px;" loading="lazy" alt="A QR code with the position detection patterns marked" src="../images/qrcodes/eliterate_version_information.png" />
-
-While it would be entirely possible to derive all the version data simply by decoding the QR code itself, as a safeguard against "false decoding", the version information is additionally encoded next to two of the position detection patterns we cover below.
-
-#### QR's "Guard patterns"
+#### A QR Code's "Guard patterns"
 
 Now, if we again approach this naively, at this point it would seem that the total information in bits in a square is simply that side length... well squared. So for a version 1 QR code that would be 441 (21x21), for a version 40 QR code it would be 31329 (177x177)!
 
 However, just like with the barcode's guard patterns, we need to give the scanners a way to recognize where they should start scanning and decoding the data.
 
-##### Position Detection Patterns
+##### 1. PDP: Position Detection Patterns
 
 If you've ever looked at a QR code, I'm sure you have noticed the big ▣ looking blocks in the corners. That's what they are for.
 
@@ -150,9 +150,9 @@ They tell your scanner "Hey, this is really a QR code and you can scan between t
 
 All QR codes have the 3 obvious squares in the top right, top left and bottom left corners. However higher version QR codes also have additional, smaller such "squares" in a grid formation inside the code, to make sure your scanner gets all the data.
 
-##### Timing patterns & the "dark module"
+##### 2. The statics: Timing patterns & the "dark module"
 
-<img class="paper image" style="rotate:-2deg;width:120px;" loading="lazy" alt="A QR code with the timing patterns and the dark module marked" src="../images/qrcodes/eliterate_timing_pattern.png" />
+<img class="paper image" style="rotate:-2deg;width:120px;" loading="lazy" alt="A QR code with the timing patterns and the dark module marked" src="../images/posts/qrcodes/eliterate_timing_pattern.png" />
 
 Additionally, every QR Code has two lines of alternating black and white squares. 
 
@@ -170,24 +170,39 @@ Some say it's to prevent there being a "blank" zone next to the bottom left posi
 
 Either way, it's there, so don't forget it.
 
-##### Format "pattern"
+##### 3. The variables: Format "pattern"
 
-<img class="paper image" style="rotate:-2deg;width:120px;" loading="lazy" alt="A QR code with the timing patterns and the format marked" src="../images/qrcodes/eliterate_format.png" />
+<img class="paper image" style="rotate:-2deg;width:120px;" loading="lazy" alt="A QR code with the timing patterns and the format marked" src="../images/posts/qrcodes/eliterate_format.png" />
+
+To make it easier and more reliable to decode a QR code, some meta-information about the version and error correction level are also encoded and added to the QR code. 
+
+They take up just one line of modules in the area to the right and below the position detection squares.
+
+Those lines add up to 30 blocks, though they only encode 15 bits of information redundantly (so the same information of 15 bits twice).
+
+##### 3.5 The occasional: Additional Version Information
+
+Only for QR codes version 7 or larger, we have to add an additional two blocks of version information to the left of the top right position detection pattern, as well as on top of the bottom left one.
+
+<img class="paper image" style="rotate:1deg;width:120px;" loading="lazy" alt="A QR code with the position detection patterns marked" src="../images/posts/qrcodes/eliterate_version_information.png" />
+
+These blocks are 18 blocks each - 3x6 and 6x3 respectively.
+
+Just like with the other format pattern, this information is encoded redundantly: It is the same in both blocks.
 
 <br/>
-<br/>
+
+#### Error Correction
 
 So with these guard patterns taking up some space, what's the *actual* amount of data you can store in a QR code?
 
-Well, there's still one more caveat we have to get to before that:
-
-#### Error Correction
+Well, there's still one more caveat we have to get to before that: Error Correction.
 
 Because we now have 2 dimensions, we can do some fun little math on it to correct errors within the data!
 
 The actual math is fascinating, but a bit outside the scope of this post (and, to be honest, outside my teaching skill) if you want to learn the details, read up on [Reed-Solomon error correction](https://en.wikipedia.org/wiki/Reed%E2%80%93Solomon_error_correction). 
 
-<img class="paper image" style="rotate:1deg" loading="lazy" alt="A nonogram number puzzle and its solution." src="../images/misc/nonogram.png" />
+<img class="paper image" style="rotate:1deg" loading="lazy" alt="A nonogram number puzzle and its solution." src="../images/posts/qrcodes/nonogram.png" />
 
 If I were to abstract it to the point that a proper mathematician would probably like to strangle me, I like to imagine it a bit like a [Nonogram](https://en.wikipedia.org/wiki/Nonogram):
 
@@ -195,7 +210,7 @@ Although the numbers in the margins are technically not part of the image - they
 
 Error correction works with much a similar concept.
 
-We add a bit of redundant data 
+We add a bit of redundant data from which we can mathematically recreate
 
 ### Further learning
 
@@ -203,7 +218,7 @@ This is a rather shallow dive into the general topic of QR codes. Much more can 
 
 Here's a video that gives a more mathematically accurate explanation of how the error correction actually works - with physical props!
 
-<div class="image polaroid" style="rotate:-2deg;" role="note">
+<div class="image polaroid" style="rotate:1deg;" role="note">
     <iframe src="https://www.youtube.com/embed/RYqX8CNgzwM" title="how to read QR codes by hand (and make bad ones that work)" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
     A video about QR codes
 </div> 

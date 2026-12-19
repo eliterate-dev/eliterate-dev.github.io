@@ -75,7 +75,7 @@ I adore all the cats I've ever had, but I have to say, my current one (the one i
 
 He's a little goblin and his hobby is sneaking up on my dog while she's trying to pee, jumping up on her and scaring the piss out of her. 
 
-<div class="image polaroid" style="rotate:3deg;" role="note"><img src="../images/photos/Cat_2_biting.jpg" loading="lazy" alt="A picture of my other cat. Also biting my foot." />He learns so much from his brother...</div>
+<div class="image polaroid" style="rotate:3deg;" role="note"><img src="../images/photos/Cat_2_biting.jpg" loading="lazy" alt="A picture of another, smaller cat. Also biting my foot." />His brother taught him well...</div>
 
 It's bloody hilarious every time. She hates it.
 
@@ -89,7 +89,7 @@ I have a special fondness for Ska. I know it ain't hip, but I am a sucker for a 
 
 [Streetlight Manifesto](https://music.youtube.com/watch?v=A-UTPKL-UGY) is the GOAT. I'm so hyped for the new album whose second half will be released shortly after the heat death of the universe. (Halfway there!!)
 
-<div class="image polaroid" style="rotate:-2deg;" role="note"><img loading="lazy" alt="A concert" src="../images/photos/BOTAR.jpg" />BOTAR 2023</div>
+<div class="image polaroid" style="rotate:-2deg;" role="note"><img loading="lazy" alt="A concert" src="../images/photos/BOTAR.jpg" />BOTAR, Denver 2023</div>
 
 I have seen them live multiple times now, even though I had to fly to the states to do so.
 
