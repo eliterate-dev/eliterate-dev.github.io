@@ -43,13 +43,13 @@
     <Content Update="wwwroot\images\photos\Cat_on_tower.jpg">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
-    <Content Update="wwwroot\images\qrcodes\eliterate_format.png">
+    <Content Update="wwwroot\images\posts\qrcodes\eliterate_format.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
-    <Content Update="wwwroot\images\qrcodes\eliterate_timing_pattern.png">
+    <Content Update="wwwroot\images\posts\qrcodes\eliterate_timing_pattern.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
-    <Content Update="wwwroot\images\qrcodes\eliterate_version_information.png">
+    <Content Update="wwwroot\images\posts\qrcodes\eliterate_version_information.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
     <Content Update="wwwroot\images\qrcodes\eliterate.png">

@@ -324,10 +324,12 @@ Now a computer doesn't need a button to press, and it doesn't need a to observe 
 
 Instead of "a light", a digital input simply measures if there **IS** electricity or none.
 
-No electricity gets registered as a 0 or "low", and when there is a voltage over a certain threshold, it registers a 1 or "high".
+A lack of electricity gets registered as a 0 or "low", and when there is a voltage over a certain threshold, it registers a 1 or "high".
 
 That's it. That's the basics of how a computer turns information into ones and zeroes, sends them to another computer, which then turns it back into human readable information.
 
-The "consensus table" we used above is called [ASCII](https://en.wikipedia.org/wiki/ASCII) - it's an old standard based on 8 bits, but it's still useable.
-
 Congrats. You know this now.
+
+##### Footnotes
+
+- The "consensus table" we used above is called [ASCII](https://en.wikipedia.org/wiki/ASCII) - it's an old standard based on 8 bits, but it's still useable.
